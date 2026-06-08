@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   TIREX Design System — industriell, modern-clean, conversion-orientiert
+--------------------------------------------------------------------------- */
+@theme inline {
+  /* Schrift */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-body), sans-serif;
+
+  /* Markenpalette */
+  --color-ink: #0e0f12; /* Basis dunkel (Anthrazit) */
+  --color-ink-2: #15171c; /* erhöhte Fläche */
+  --color-ink-3: #1d212a; /* Cards auf Dunkel */
+  --color-line: #2a2f3a; /* Linien auf Dunkel */
+
+  --color-paper: #f5f6f8; /* helle Sektion */
+  --color-paper-2: #ffffff;
+
+  --color-accent: #f5a524; /* Signal/CTA – Amber */
+  --color-accent-600: #d98a12;
+  --color-accent-foreground: #0e0f12;
+
+  --color-whatsapp: #25d366;
+  --color-whatsapp-600: #1da851;
+
+  --color-muted: #a2a8b4; /* gedämpfter Text auf Dunkel */
+  --color-muted-ink: #5b6470; /* gedämpfter Text auf Hell */
+
+  /* Radius */
+  --radius-xl2: 1.25rem;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+
+/* Sichtbarer Fokus für Tastatur-Navigation (Barrierefreiheit) */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduzierte Bewegung respektieren */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Reveal-Startzustand (GSAP blendet ein; ohne JS bleibt Inhalt sichtbar) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+}
